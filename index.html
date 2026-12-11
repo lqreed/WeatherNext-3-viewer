@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherNext 3</title>
+
+  <!-- Leaflet CSS：BootCDN -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <div class="brand-text">
+        <h1>WeatherNext<span class="ver">  3</span></h1>
+        <p>集合均值与 10–90% 不确定区间 · 未来 7 天逐小时</p>
+      </div>
+    </div>
+
+    <div class="loc-card">
+      <div class="loc-label">当前选点</div>
+      <div class="loc-name" id="locName">正在解析…</div>
+      <div class="loc-coord" id="locCoord">--</div>
+    </div>
+  </header>
+
+  <!-- 地图：全宽 -->
+  <section class="panel map-panel">
+    <div class="panel-head">
+      <h2>地图选点</h2>
+      <div class="panel-actions">
+        <span class="badge ok" id="statusBadge">待机</span>
+        <button class="btn" id="btnLocate" type="button">定位到当前位置</button>
+      </div>
+    </div>
+    <div id="map"></div>
+    <p class="hint">点击地图任意位置即可切换选点</p>
+  </section>
+
+  <!-- 曲线：全宽，按顺序上下排列 -->
+  <section class="charts" id="charts"></section>
+
+  <footer class="foot">
+    数据：Open-Meteo · google_weathernext3_ensemble_mean ｜ 底图：© 高德地图
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

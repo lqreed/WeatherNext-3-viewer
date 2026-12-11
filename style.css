@@ -1,0 +1,277 @@
+:root {
+  --bg: #f4f8fd;
+  --ink: #0f2138;
+  --ink-2: #4a5f7a;
+  --ink-3: #8496ad;
+  --line: #dde8f4;
+  --card: rgba(255, 255, 255, 0.78);
+  --blue: #2b6cff;
+  --shadow: 0 10px 30px -18px rgba(24, 58, 110, 0.45);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1100px 520px at 8% -12%, #dcecff 0%, transparent 62%),
+    radial-gradient(900px 480px at 100% -6%, #dcfff7 0%, transparent 58%),
+    var(--bg);
+}
+
+/* 细网格装饰，增强科技感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 150, 190, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 150, 190, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.topbar, .map-panel, .charts, .foot { position: relative; z-index: 1; }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px clamp(16px, 3vw, 32px) 10px;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.pulse-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: linear-gradient(135deg, #2b6cff, #00d0c0);
+  box-shadow: 0 0 0 4px rgba(43, 108, 255, 0.12), 0 0 18px rgba(0, 180, 200, 0.6);
+  position: relative;
+  flex: none;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(43, 108, 255, 0.35);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0%   { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.brand-text .ver {
+  background: linear-gradient(90deg, #2b6cff, #00c8b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+.brand-text p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.loc-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  min-width: 230px;
+}
+.loc-label {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.loc-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.loc-coord {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+
+/* ---------- 地图面板（全宽） ---------- */
+.map-panel {
+  margin: 8px clamp(16px, 3vw, 32px) 18px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(43, 108, 255, 0.5), rgba(0, 200, 190, 0.5), transparent);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid rgba(43, 108, 255, 0.35);
+  background: linear-gradient(180deg, #fff, #eef4ff);
+  color: #1f4fd0;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.18s;
+  box-shadow: 0 2px 8px -4px rgba(43, 108, 255, 0.5);
+  font-family: inherit;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(43, 108, 255, 0.7); }
+.btn:disabled { opacity: 0.55; cursor: progress; transform: none; }
+
+#map {
+  height: 420px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #eef4fb;
+}
+@media (max-width: 900px) {
+  #map { height: 300px; }
+}
+
+.hint {
+  margin: 10px 2px 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- 状态徽标 ---------- */
+.badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge.ok      { background: #e9fbf4; color: #0e8a6a; border-color: rgba(14, 138, 106, 0.22); }
+.badge.loading { background: #fff6e8; color: #b5731a; border-color: rgba(181, 115, 26, 0.25); }
+.badge.err     { background: #ffeef0; color: #c0304a; border-color: rgba(192, 48, 74, 0.25); }
+
+/* ---------- 图表区（全宽单列，上下贯通） ---------- */
+.charts {
+  display: grid;
+  /* 关键：minmax(0, 1fr) 允许网格项收缩到比内容更窄，防止 canvas 撑破 */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 clamp(16px, 3vw, 32px) 18px;
+}
+
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px 10px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  animation: rise 0.45s ease both;
+  /* 关键：允许卡片被压缩，不撑破父容器 */
+  min-width: 0;
+  overflow: hidden;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.chart-title { font-size: 14px; font-weight: 650; }
+.chart-unit { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.chart-body {
+  position: relative;
+  height: 240px;
+  /* 关键：让 canvas 的父容器也能收缩 */
+  min-width: 0;
+}
+
+/* 关键：强制 canvas 跟随父容器宽度，抵消 Chart.js 写入的内联样式 */
+.chart-body canvas {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+}
+
+.err-card {
+  font-size: 13px;
+  color: #c0304a;
+  line-height: 1.7;
+}
+
+.foot {
+  padding: 6px clamp(16px, 3vw, 32px) 28px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-align: center;
+}
